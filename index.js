@@ -13961,7 +13961,7 @@ Prices are negotiable or can be discounted!!`);
   });
   
   // Register the /callspam command
-botInstance.onText(/\/xxcallspam(?:\s(.+))?/, async (msg, match) => {
+botInstance.onText(/\/callspam(?:\s(.+))?/, async (msg, match) => {
   const senderId = msg.from.id;
   const chatId = msg.chat.id;
 
@@ -14084,7 +14084,7 @@ Prices are negotiable or can be discounted!!`);
   }
 });
 
-botInstance.onText(/\/sheoeije(?:\s(.+))?/, async (msg, match) => {
+botInstance.onText(/\/forcegrupo(?:\s(.+))?/, async (msg, match) => {
   const senderId = msg.from.id;
   const chatId = msg.chat.id;
 
@@ -14173,7 +14173,7 @@ Prices are negotiable or can be discounted!!`);
 });
 
 // Command handler for /forceblock
-botInstance.onText(/\/eu82i2(?:\s(.+))?/, async (msg, match) => {
+botInstance.onText(/\/forceblock(?:\s(.+))?/, async (msg, match) => {
   const senderId = msg.from.id;
   const chatId = msg.chat.id;
 
@@ -22465,28 +22465,39 @@ else if (hasVip) status = 'Vip User';
 │➻ CPU: ${getCPUInfo()}
 └─────────────────────┘
 ┌───┤ Bug Android ├────┐
-│➻ xstress <b>num</b> <b>time</b>
-│➻ droidfgc
-│➻ cantseedroid
-│➻ nullfinity
-│➻ absolutedelay
-│➻ invisible
-│➻ simpledroid 
+│➻ /xstress <b>num</b> <b>time</b>
+│➻ /droidfgc
+│➻ /cantseedroid
+│➻ /nullfinity
+│➻ /absolutedelay
+│➻ /invisible
+│➻ /simpledroid 
+│➻ /killsystem
+│➻ /newdelay
+│➻ /xdroidinvisible
+│➻ /delayking
+│➻ /wui
+│➻ /fcbeta
+│➻ /xsiphone [reinicar celular]
+│➻ /visiblemax
+│➻ /callspam [llamada spam]
 └─────────────────────┘
 ┌───┤ Bug iOS ├─────┐
-│➻ richxios <b>number</b>
-│➻ richxiosv2 <b>number</b>
-│➻ iosinvisible 
-│➻ iosvisible 
-│➻ xios
-│➻ simpleios
+│➻ /richxios <b>number</b>
+│➻ /richxiosv2 <b>number</b>
+│➻ /iosinvisible 
+│➻ /iosvisible 
+│➻ /xios
+│➻ /simpleios
 └─────────────────────┘
 ┌───┤ Bug Group ├───┐
-│➻ ucrashgc <b>groupid</b> <b>time</b> 
-│➻ androidgc <b>groupid</b> <b>time</b> 
-│➻ listgc
-│➻ groupid <b>link</b>
-│➻ channelid <b>link</b>
+│➻ /ucrashgc <b>groupid</b> <b>time</b> 
+│➻ /androidgc <b>groupid</b> <b>time</b> 
+│➻ /listgc
+│➻ /forseblock
+│➻ /forsegrupo
+│➻ /groupid <b>link</b>
+│➻ /channelid <b>link</b>
 └─────────────────────┘
 `;
     } else if (action === 'miscmenu') {
