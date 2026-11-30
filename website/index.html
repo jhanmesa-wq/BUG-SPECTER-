@@ -5,9 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SPECTER VIP | Acceso</title>
+<title>SPECTER VIP | Premium Access</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -19,10 +20,10 @@
 }
 
 :root {
-    --orange: #ed762b;
-    --orange-dark: #d85d19;
-    --black: #171717;
-    --gray: #777;
+    --orange: #f07818;
+    --orange-light: #ff9b48;
+    --black: #080808;
+    --surface: #151515;
 }
 
 body {
@@ -31,195 +32,335 @@ body {
     align-items: center;
     justify-content: center;
     padding: 25px;
-    color: #222;
+    color: white;
     background:
-        radial-gradient(ellipse at 15% 20%, #ffffff 0%, transparent 45%),
-        radial-gradient(ellipse at 85% 85%, #e9e4df 0%, transparent 50%),
-        linear-gradient(135deg, #f4f2ef, #dedbd6);
+        radial-gradient(ellipse at 50% 45%, #292019 0%, transparent 48%),
+        radial-gradient(ellipse at 10% 90%, #321b0e 0%, transparent 35%),
+        linear-gradient(135deg, #080808, #15110e 55%, #080808);
     overflow-x: hidden;
+    overflow-y: auto;
+    isolation: isolate;
 }
 
-/* Fondo con profundidad */
+/* FONDO 3D */
 
 .background {
     position: fixed;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    perspective: 1000px;
+    z-index: -1;
+    perspective: 1100px;
 }
 
-.shape {
+.background::before {
+    content: "";
     position: absolute;
-    border-radius: 30px;
-    transform: rotate(-28deg);
-    filter: blur(1px);
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 50%, transparent 15%, rgba(0,0,0,.48) 100%);
 }
 
-.shape.one {
-    width: 350px;
-    height: 350px;
-    right: -100px;
-    top: -100px;
-    background: linear-gradient(145deg, #f49a60, #e36a25);
-    opacity: .12;
-    box-shadow: 30px 40px 80px #a65a35;
+/* ESFERAS */
+
+.sphere {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    background:
+        radial-gradient(circle at 30% 23%,
+            #fff0dc 0%,
+            #ffb36c 5%,
+            #f07818 18%,
+            #bd4d0d 43%,
+            #702b0b 68%,
+            #1b100b 100%);
+    box-shadow:
+        inset -12px -16px 25px rgba(0,0,0,.65),
+        inset 5px 5px 15px rgba(255,255,255,.35),
+        0 15px 35px rgba(0,0,0,.5),
+        0 0 28px rgba(240,120,24,.12);
+    opacity: .8;
+    animation: falling linear infinite;
+    will-change: transform;
 }
 
-.shape.two {
-    width: 220px;
-    height: 220px;
-    left: -100px;
-    bottom: -50px;
-    background: linear-gradient(145deg, #fff, #c9c1b9);
-    opacity: .7;
-    box-shadow: 20px 30px 60px #aaa;
+.sphere::after {
+    content: "";
+    position: absolute;
+    width: 23%;
+    height: 12%;
+    top: 13%;
+    left: 19%;
+    background: rgba(255,255,255,.48);
+    border-radius: 50%;
+    filter: blur(5px);
+    transform: rotate(-35deg);
 }
 
-/* Contenedor */
+/* ESFERAS NEGRAS */
+
+.sphere.dark {
+    background:
+        radial-gradient(circle at 30% 25%,
+            #777 0%,
+            #393939 13%,
+            #181818 42%,
+            #050505 75%,
+            #000 100%);
+    box-shadow:
+        inset -12px -15px 25px #000,
+        inset 5px 5px 13px rgba(255,255,255,.17),
+        0 15px 30px rgba(0,0,0,.7);
+}
+
+/* POSICIONES Y TAMAÑOS */
+
+.s1 { width: 75px; left: 8%; top: -120px; animation-duration: 17s; animation-delay: -5s; }
+.s2 { width: 35px; left: 25%; top: -100px; animation-duration: 13s; animation-delay: -10s; }
+.s3 { width: 115px; left: 76%; top: -150px; animation-duration: 22s; animation-delay: -8s; }
+.s4 { width: 48px; left: 90%; top: -100px; animation-duration: 15s; animation-delay: -3s; }
+.s5 { width: 90px; left: 53%; top: -150px; animation-duration: 20s; animation-delay: -15s; }
+.s6 { width: 28px; left: 65%; top: -100px; animation-duration: 12s; animation-delay: -7s; }
+.s7 { width: 60px; left: 40%; top: -120px; animation-duration: 18s; animation-delay: -12s; }
+.s8 { width: 42px; left: 15%; top: -100px; animation-duration: 16s; animation-delay: -2s; }
+.s9 { width: 105px; left: 84%; top: -150px; animation-duration: 25s; animation-delay: -17s; }
+.s10 { width: 32px; left: 47%; top: -100px; animation-duration: 14s; animation-delay: -9s; }
+.s11 { width: 55px; left: 32%; top: -120px; animation-duration: 19s; animation-delay: -4s; }
+.s12 { width: 80px; left: 3%; top: -150px; animation-duration: 23s; animation-delay: -13s; }
+
+@keyframes falling {
+    0% {
+        transform: translate3d(0, -10vh, -100px) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(35px, 55vh, 80px) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(-25px, 115vh, -100px) rotate(360deg);
+    }
+}
+
+/* ILUMINACIÓN AMBIENTAL */
+
+.ambient {
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(231,102,29,.09);
+    filter: blur(110px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ambient.one {
+    top: -200px;
+    right: -120px;
+}
+
+.ambient.two {
+    bottom: -230px;
+    left: -120px;
+}
+
+/* CONTENEDOR */
 
 .container {
-    position: relative;
     width: 100%;
     max-width: 430px;
-    perspective: 1200px;
+    position: relative;
+    perspective: 1400px;
+    z-index: 2;
 }
+
+/* TARJETA 3D */
 
 .card {
     position: relative;
-    width: 100%;
-    padding: 38px;
+    padding: 39px 35px;
     border-radius: 25px;
-    background: rgba(255,255,255,.94);
-    border: 1px solid rgba(255,255,255,.9);
+    overflow: hidden;
+
+    background:
+        linear-gradient(145deg,
+            rgba(36,36,36,.97),
+            rgba(13,13,13,.98) 60%,
+            rgba(24,18,14,.98));
+
+    border: 1px solid rgba(255,255,255,.10);
+
     box-shadow:
-        0 35px 80px rgba(0,0,0,.13),
-        0 10px 25px rgba(0,0,0,.06),
-        inset 0 1px 0 #fff;
-    transform: translateZ(0);
-    animation: appear .7s ease both;
+        0 40px 90px rgba(0,0,0,.65),
+        0 15px 35px rgba(0,0,0,.4),
+        inset 0 1px 1px rgba(255,255,255,.12),
+        inset 0 -1px 1px rgba(0,0,0,.8);
+
+    animation: cardAppear .9s ease both;
 }
 
-@keyframes appear {
+.card::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    top: -150px;
+    right: -90px;
+    border-radius: 50%;
+    background: rgba(240,120,24,.13);
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255,151,77,.7),
+        transparent);
+}
+
+@keyframes cardAppear {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(35px) rotateX(8deg);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) rotateX(0);
     }
 }
 
-/* Logo */
+/* MARCA */
 
 .logo-wrap {
     display: flex;
     align-items: center;
-    gap: 13px;
-    margin-bottom: 35px;
+    gap: 15px;
+    margin-bottom: 40px;
 }
 
 .logo-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 15px;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    border-radius: 17px;
+
+    background: linear-gradient(145deg,
+        #ff9b48,
+        #f07818 50%,
+        #a63e0a);
+
     color: white;
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 800;
-    background: linear-gradient(145deg, #fa9450, #df641f);
-    box-shadow: 0 9px 20px rgba(230,105,39,.27);
+
+    box-shadow:
+        0 10px 25px rgba(240,120,24,.25),
+        inset 2px 2px 5px rgba(255,255,255,.35),
+        inset -3px -4px 7px rgba(0,0,0,.25);
 }
 
 .logo-text h1 {
-    color: #202020;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: -.8px;
+    color: #fff;
 }
 
 .logo-text p {
-    color: var(--orange-dark);
+    margin-top: 5px;
     font-size: 10px;
+    letter-spacing: 2.5px;
     font-weight: 700;
-    letter-spacing: 2px;
-    margin-top: 4px;
+    color: var(--orange);
 }
 
-/* Títulos */
+/* TÍTULOS */
 
 h2 {
-    font-size: 28px;
+    font-size: 29px;
     font-weight: 800;
-    color: #202020;
     letter-spacing: -1.2px;
-    margin-bottom: 9px;
+    color: white;
+    margin-bottom: 11px;
 }
 
 .desc {
+    color: #999;
     font-size: 13px;
-    line-height: 1.7;
-    color: #858585;
-    margin-bottom: 30px;
+    line-height: 1.8;
+    margin-bottom: 32px;
 }
 
-/* Inputs */
+/* CAMPOS */
 
 .field {
-    margin-bottom: 20px;
+    margin-bottom: 21px;
 }
 
 .field label {
     display: block;
+    margin-bottom: 10px;
+    color: #ddd;
     font-size: 12px;
     font-weight: 700;
-    color: #383838;
-    margin-bottom: 9px;
 }
 
-input[type="text"],
-input[type="password"] {
+.field input {
     width: 100%;
-    height: 51px;
-    border: 1px solid #e8e6e3;
+    height: 53px;
+    border: 1px solid #38332f;
     border-radius: 12px;
-    background: #f8f7f5;
-    color: #222;
-    padding: 0 15px;
-    font-size: 13px;
+    background: linear-gradient(145deg,#111,#191919);
+    padding: 0 16px;
+    color: white;
     outline: none;
-    transition: .25s;
+    font-size: 13px;
+    transition: .3s;
+
+    box-shadow:
+        inset 0 3px 8px rgba(0,0,0,.4),
+        0 1px 0 rgba(255,255,255,.03);
 }
 
-input::placeholder {
-    color: #aaa;
+.field input::placeholder {
+    color: #666;
 }
 
-input[type="text"]:focus,
-input[type="password"]:focus {
-    background: white;
+.field input:focus {
     border-color: var(--orange);
-    box-shadow: 0 0 0 4px rgba(237,118,43,.10);
+    background: #181512;
+    box-shadow:
+        0 0 0 4px rgba(240,120,24,.09),
+        inset 0 3px 8px rgba(0,0,0,.3);
 }
 
-/* Opciones */
+/* OPCIONES */
 
 .row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 3px 0 25px;
+    gap: 10px;
+    margin: 3px 0 26px;
     font-size: 11px;
 }
 
 .row label {
     display: flex;
     align-items: center;
-    gap: 7px;
-    color: #777;
+    gap: 8px;
+    color: #999;
     cursor: pointer;
 }
 
@@ -228,34 +369,47 @@ input[type="password"]:focus {
 }
 
 .row a {
-    color: var(--orange-dark);
-    font-weight: 700;
+    color: var(--orange-light);
     text-decoration: none;
+    font-weight: 600;
 }
 
-/* Botón */
+/* BOTÓN */
 
 .btn {
     width: 100%;
-    height: 53px;
-    border: none;
+    height: 54px;
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 12px;
-    background: linear-gradient(135deg, #f18a47, #df641f);
+
+    background: linear-gradient(145deg,
+        #ff9846,
+        #f07818 55%,
+        #c8520e);
+
     color: white;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .7px;
+
     cursor: pointer;
-    box-shadow: 0 10px 22px rgba(225,103,39,.23);
-    transition: .25s;
+    transition: .3s;
+
+    box-shadow:
+        0 12px 25px rgba(240,120,24,.2),
+        inset 0 1px 2px rgba(255,255,255,.35),
+        inset 0 -3px 5px rgba(120,45,0,.2);
 }
 
 .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 27px rgba(225,103,39,.3);
+    transform: translateY(-3px);
+    box-shadow:
+        0 17px 32px rgba(240,120,24,.3),
+        inset 0 1px 2px rgba(255,255,255,.4);
 }
 
 .btn:active {
-    transform: scale(.98);
+    transform: translateY(1px) scale(.99);
 }
 
 .btn:disabled {
@@ -263,16 +417,17 @@ input[type="password"]:focus {
     cursor: not-allowed;
 }
 
-/* Separador */
+/* SEPARADOR */
 
 .divider {
     display: flex;
     align-items: center;
     gap: 13px;
-    margin: 27px 0;
-    color: #aaa;
-    font-size: 10px;
+    margin: 29px 0;
+    color: #777;
+    font-size: 9px;
     font-weight: 700;
+    letter-spacing: 1.5px;
 }
 
 .divider::before,
@@ -280,90 +435,127 @@ input[type="password"]:focus {
     content: "";
     flex: 1;
     height: 1px;
-    background: #eceae7;
+    background: #333;
 }
 
-/* Comprar */
+/* COMPRA */
 
 .buy {
+    height: 51px;
     display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 50px;
-    border: 1px solid #e8e5e1;
+    align-items: center;
+    gap: 10px;
+
     border-radius: 12px;
+    border: 1px solid #494039;
+
+    color: #eee;
+    background: linear-gradient(145deg,#202020,#121212);
     text-decoration: none;
-    color: #333;
+
     font-size: 12px;
     font-weight: 700;
-    background: white;
-    transition: .25s;
+    transition: .3s;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.05),
+        0 5px 15px rgba(0,0,0,.2);
 }
 
 .buy span {
-    color: var(--orange);
-    font-size: 17px;
+    color: var(--orange-light);
+    font-size: 18px;
 }
 
 .buy:hover {
     border-color: var(--orange);
-    background: #fffaf6;
+    color: white;
+    background: #24180f;
+    transform: translateY(-2px);
 }
 
-/* Footer */
+/* FOOTER */
 
 .footer {
-    margin-top: 30px;
+    margin-top: 28px;
     text-align: center;
-    color: #aaa;
+    color: #666;
     font-size: 10px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
-/* Notificaciones */
+.footer span {
+    color: var(--orange);
+}
+
+/* TOAST */
 
 #toast {
     position: fixed;
     bottom: 25px;
     left: 50%;
-    transform: translate(-50%, 20px);
-    background: #242424;
+    transform: translate(-50%,20px);
+
+    padding: 14px 22px;
+    border-radius: 11px;
+
+    background: #202020;
     color: white;
-    padding: 13px 20px;
-    border-radius: 10px;
+    border: 1px solid #444;
+
     font-size: 12px;
     font-weight: 600;
+
     opacity: 0;
     pointer-events: none;
     transition: .3s;
     z-index: 100;
-    box-shadow: 0 10px 30px #0002;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
 }
 
 #toast.show {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%,0);
 }
 
 #toast.error {
-    background: #c73535;
+    border-color: #d33;
 }
 
-/* Móvil */
+/* MÓVIL */
 
 @media(max-width: 480px) {
     body {
-        padding: 17px;
+        padding: 18px;
     }
 
     .card {
-        padding: 29px 23px;
+        padding: 32px 23px;
         border-radius: 21px;
     }
 
     h2 {
-        font-size: 25px;
+        font-size: 26px;
+    }
+
+    .logo-wrap {
+        margin-bottom: 34px;
+    }
+
+    .sphere {
+        opacity: .55;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .sphere {
+        animation: none;
+    }
+
+    .card {
+        animation: none;
     }
 }
 </style>
@@ -371,93 +563,170 @@ input[type="password"]:focus {
 
 <body>
 
-<div class="background">
-    <div class="shape one"></div>
-    <div class="shape two"></div>
+<!-- FONDO 3D -->
+
+<div class="background" aria-hidden="true">
+
+    <div class="sphere s1"></div>
+    <div class="sphere dark s2"></div>
+    <div class="sphere s3"></div>
+    <div class="sphere dark s4"></div>
+    <div class="sphere s5"></div>
+    <div class="sphere dark s6"></div>
+    <div class="sphere s7"></div>
+    <div class="sphere dark s8"></div>
+    <div class="sphere s9"></div>
+    <div class="sphere dark s10"></div>
+    <div class="sphere s11"></div>
+    <div class="sphere dark s12"></div>
+
 </div>
+
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<!-- LOGIN -->
 
 <main class="container">
 
-<div class="card">
+    <div class="card">
 
-    <div class="logo-wrap">
-        <div class="logo-icon">X</div>
+        <div class="logo-wrap">
 
-        <div class="logo-text">
-            <h1>SPECTER VIP</h1>
-            <p>MEMBERS ACCESS</p>
+            <div class="logo-icon">S</div>
+
+            <div class="logo-text">
+                <h1>SPECTER VIP</h1>
+                <p>MEMBERS ACCESS</p>
+            </div>
+
         </div>
-    </div>
 
-    <h2>Bienvenido de nuevo</h2>
+        <h2>Bienvenido de nuevo</h2>
 
-    <p class="desc">
-        Inicia sesión para acceder a tu cuenta
-        y disfrutar de todos los servicios VIP.
-    </p>
+        <p class="desc">
+            Inicia sesión para acceder a tu cuenta
+            y disfrutar de todos los servicios VIP.
+        </p>
 
-    <div class="field">
-        <label for="username">Nombre de usuario</label>
-        <input
-            type="text"
-            id="username"
-            placeholder="Ingresa tu usuario"
-            autocomplete="username"
+        <div class="field">
+            <label for="username">Nombre de usuario</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Ingresa tu usuario"
+                autocomplete="username"
+            >
+        </div>
+
+        <div class="field">
+            <label for="password">Contraseña</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Ingresa tu contraseña"
+                autocomplete="current-password"
+            >
+        </div>
+
+        <div class="row">
+
+            <label>
+                <input type="checkbox" id="remember">
+                Recordarme
+            </label>
+
+            <a href="#" onclick="return false;">
+                ¿Olvidaste tu contraseña?
+            </a>
+
+        </div>
+
+        <button
+            class="btn"
+            id="loginBtn"
+            onclick="doLogin()"
         >
-    </div>
+            Iniciar sesión →
+        </button>
 
-    <div class="field">
-        <label for="password">Contraseña</label>
-        <input
-            type="password"
-            id="password"
-            placeholder="Ingresa tu contraseña"
-            autocomplete="current-password"
+        <div class="divider">
+            ¿NO TIENES UNA CUENTA?
+        </div>
+
+        <a
+            href="https://t.me/gatito_xxxxx"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="buy"
         >
+            Comprar acceso <span>→</span>
+        </a>
+
+        <div class="footer">
+            © 2026 SPECTER VIP
+            <br>
+            <span>Plataforma de acceso privado</span>
+        </div>
+
     </div>
 
-    <div class="row">
-        <label>
-            <input type="checkbox" id="remember">
-            Recordarme
-        </label>
-
-        <a href="#" onclick="return false;">¿Olvidaste tu contraseña?</a>
-    </div>
-
-    <button
-        class="btn"
-        id="loginBtn"
-        onclick="doLogin()"
-    >
-        Iniciar sesión →
-    </button>
-
-    <div class="divider">
-        ¿NO TIENES UNA CUENTA?
-    </div>
-
-    <a
-        href="https://t.me/gatito_xxxxx"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="buy"
-    >
-        Comprar acceso <span>→</span>
-    </a>
-
-    <div class="footer">
-        © 2026 SPECTER VIP<br>
-        Plataforma de acceso privado
-    </div>
-
-</div>
 </main>
 
 <div id="toast"></div>
 
+<!-- MÚSICA AMBIENTAL -->
+
+<audio id="backgroundMusic" autoplay loop preload="auto"></audio>
+
+<script>
+/*
+=========================================
+CONFIGURACIÓN DE MÚSICA
+=========================================
+
+Coloca aquí el enlace directo de tu archivo
+MP3. No necesita botón ni reproductor visible.
+*/
+
+const MUSIC_URL = "https://files.catbox.moe/zo9w0g.m4a";
+
+const music = document.getElementById("backgroundMusic");
+
+music.src = MUSIC_URL;
+music.volume = 0.35;
+music.loop = true;
+
+function startBackgroundMusic() {
+    if (!MUSIC_URL || MUSIC_URL === "https://files.catbox.moe/zo9w0g.m4a") {
+        return;
+    }
+
+    music.play().catch(() => {
+        // Algunos navegadores bloquean el autoplay.
+        // Se intentará reproducir tras la primera interacción.
+    });
+}
+
+startBackgroundMusic();
+
+// Reintento automático tras la primera interacción del usuario.
+// No muestra botones ni controles.
+
+["pointerdown", "keydown", "touchstart"].forEach(eventName => {
+    document.addEventListener(eventName, startBackgroundMusic, {
+        once: true,
+        passive: true
+    });
+});
+</script>
+
+<!-- CONSERVAR AUTENTICACIÓN ORIGINAL -->
+
 <script src="js/app.js"></script>
 
 </body>
-  </html>
-  
+</html>
+            
