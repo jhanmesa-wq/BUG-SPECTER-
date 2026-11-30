@@ -1,7 +1,7 @@
  const global = {
     owner: [8271623149],
     botToken: "9246549807:AAGNbhHtslGD0s7JrFsdhf3K4M-MYCThJrs",
-    GROUP_ID: "-5444762057",
+    GROUP_ID: "-1004375905191",
     CHANNEL_ID: "-1003755262837",
     VIP_CHANNEL_ID: "-1004311652561",
     GROUP_LINK: "https://t.me/+eWVo-SSnQpYyNWJh",
